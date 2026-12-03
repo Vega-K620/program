@@ -4,15 +4,21 @@ using namespace std;
 
 const int MAX=2e5+10;
 const int INF=1e18;
-int bit1[MAX],bit2[MAX];
 
 struct book{
-    int a,b,c,id;
+    int a,b,c,ans,cnt;
 };
 
-bool cmp(const book &a,const book &b)
+int n,k;
+int bit1[MAX],bit2[MAX];
+vector<book> num,temp;
+vector<int> ans;
+
+bool cmp(const book &x,const book &y)
 {
-    return a.a>b.a;
+    if(x.a!=y.a) return x.a<y.a;
+    if(x.b!=y.b) return x.b<y.b;
+    return x.c<y.c;
 }
 
 void U1(int idx,int w)
@@ -73,25 +79,89 @@ int query(int u,int v)
     return Q3(v)-Q3(u-1);
 }
 
+void cdq(int l,int r)
+{
+    if(l>=r)return;
+    int mid=(l+r)>>1;
+    cdq(l,mid);
+    cdq(mid+1,r);
+
+    int i=l,j=mid+1,o=0;
+    while(i<=mid&&j<=r)
+    {
+        if(num[i].b<=num[j].b)
+        {
+            update(num[i].c,num[i].c,num[i].cnt);
+            temp[o++]=num[i++];
+        }
+        else
+        {
+            num[j].ans+=query(1,num[j].c);
+            temp[o++]=num[j++];
+        }
+    }
+    while(i<=mid)
+    {
+        update(num[i].c,num[i].c,num[i].cnt);
+        temp[o++]=num[i++];
+    }
+    while(j<=r)
+    {
+        num[j].ans+=query(1,num[j].c);
+        temp[o++]=num[j++];
+    }
+    for(int t=l;t<=mid;t++)
+    {
+        update(num[t].c,num[t].c,-num[t].cnt);
+    }
+    for(int t=0;t<o;t++)
+    {
+        num[l+t]=temp[t];
+    }
+}
+
 void solve()
 {
-    int n,k;
     cin>>n>>k;
-    vector<book> num(n+1);
+    num.resize(n+1);
+    ans.assign(n+1,0);
+    temp.assign(n+1,book());
     for(int i=1;i<=n;i++)
     {
-        num[i].id=i;
         cin>>num[i].a>>num[i].b>>num[i].c;
     }
-    sort(num.begin(),num.end(),cmp);
-
+    sort(num.begin()+1,num.end(),cmp);
+    int m=0;
+    for(int i=1;i<=n;i++)
+    {
+        if(i==1||num[i].a!=num[m].a||num[i].b!=num[m].b||num[i].c!=num[m].c)
+        {
+            num[++m]=num[i];
+            num[m].cnt=1;
+            num[m].ans=0;
+        }
+        else
+        {
+            num[m].cnt++;
+        }
+    }
+    cdq(1,m);
+    vector<int> res(n,0);
+    for(int i=1;i<=m;i++)
+    {
+        res[num[i].ans+num[i].cnt-1]+=num[i].cnt;
+    }
+    for(int i=0;i<n;i++)
+    {
+        cout<<res[i]<<"\n";
+    }
 }
 
 signed main()
 {
     cin.tie(NULL)->sync_with_stdio(false);
     int t=1;
-    cin>>t;
+    //cin>>t;
     while(t--)
     {
         solve();

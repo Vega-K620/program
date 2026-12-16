@@ -35,7 +35,43 @@ using vi=vector<int>;
 
 void solve()
 {
-    
+    int n;
+    cin>>n;
+    string str;
+    cin>>str;
+    int start=0,end=0,cnt=0;
+    for(int i=0;i<n;i++)
+    {
+        if(str[i]=='1')cnt++;
+    }
+    for(int i=0;i<n;i++)
+    {
+        if(str[i]=='1')
+        {
+            start=i+1;
+            break;
+        }
+    }
+    for(int i=n-1;i>=0;i--)
+    {
+        if(str[i]=='1')
+        {
+            end=i+1;
+            break;
+        }
+    }
+    if(cnt==1)
+    {
+        cout<<0<<"\n";
+        return;
+    }
+    else if(cnt==2)
+    {
+        cout<<1<<'\n';
+        return;
+    }
+    else
+    cout<<end-start<<"\n";
 }
 
 signed main()

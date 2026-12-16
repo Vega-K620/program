@@ -28,69 +28,36 @@ void solve()
         cout<<-1<<"\n";
         return;
     }
-    int base=gcd(a,b);
     int ans=max(a,b);
-
-    int x=a/base;
-    for(int p:primes)
+    for(int i:primes)
     {
-        if(p*p>x) break;
-        if(x%p==0)
+        if(i*i>a&&i*i>b)break;
+        //cout<<"p:"<<i<<"\n";
+        int cnta=0,cntb=0;
+        while(a%i==0)
         {
-            while(x%p==0) x/=p;
-
-            int copy=base;
-            int temp=p;
-            while(copy%p==0)
-            {
-                copy/=p;
-                temp*=p;
-            }
-            ans=min(temp,ans);
+            a/=i;
+            cnta++;
         }
+        while(b%i==0)
+        {
+            b/=i;
+            cntb++;
+        }
+        if(cnta==cntb)continue;
+        int mincnt=min(cnta,cntb);
+        int temp=i;
+        for(int j=0;j<mincnt;j++)
+        {
+            temp*=i;
+        }
+        ans=min(ans,temp);
     }
-    if(x>1)
+    if(a!=b)
     {
-        int copy=base;
-        int temp=x;
-        while(copy%x==0)
-        {
-            copy/=x;
-            temp*=x;
-        }
-        ans=min(temp,ans);
+        if(a>1)ans=min(ans,a);
+        if(b>1)ans=min(ans,b);
     }
-
-    int y=b/base;
-    for(int p:primes)
-    {
-        if(p*p>y) break;
-        if(y%p==0)
-        {
-            while(y%p==0) y/=p;
-
-            int copy=base;
-            int temp=p;
-            while(copy%p==0)
-            {
-                copy/=p;
-                temp*=p;
-            }
-            ans=min(temp,ans);
-        }
-    }
-    if(y>1)
-    {
-        int copy=base;
-        int temp=y;
-        while(copy%y==0)
-        {
-            copy/=y;
-            temp*=y;
-        }
-        ans=min(temp,ans);
-    }
-
     cout<<ans<<"\n";
 }
 

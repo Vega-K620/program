@@ -35,7 +35,24 @@ using vi=vector<int>;
 
 void solve()
 {
-    
+    int n,sum=0,oddcnt=0,ccnt=0;
+    cin>>n;
+    for(int i=0;i<n;i++)
+    {
+        int num;
+        cin>>num;
+        sum+=num;
+        if(num%2==0)oddcnt++;
+        else ccnt++;
+    }
+    if(sum%2==0||n==1||(oddcnt!=1&&oddcnt!=0)||(oddcnt==1&&ccnt>=3)||(oddcnt==0&&ccnt>=5))
+    {
+        cout<<"Moggity"<<"\n";
+    }
+    else
+    {
+        cout<<"Larpity"<<"\n";
+    }
 }
 
 signed main()

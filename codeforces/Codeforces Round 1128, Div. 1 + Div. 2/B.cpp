@@ -33,9 +33,40 @@ using vi=vector<int>;
     #define debug2(x, y)
 #endif
 
+const int INF=1e18;
+
 void solve()
 {
-    
+    int n,maxnum=-INF,minnum=INF;
+    cin>>n;
+    vector<int> num(n+1);
+    set<int> st;
+    for(int i=1;i<=n;i++)
+    {
+        cin>>num[i];
+        st.insert(num[i]);
+        maxnum=max(num[i],maxnum);
+        minnum=min(num[i],minnum);
+    }
+    if(st.size()==1)
+    {
+        cout<<maxnum<<"\n";
+        return;
+    }
+    int temp=(minnum^maxnum);
+    int len=0;
+    while(temp)
+    {
+        len++;
+        temp>>=1;
+    }
+    int ans=0;
+    while(len--)
+    {
+        ans<<=1;
+        ans|=1;
+    }
+    cout<<(ans|minnum)<<"\n";
 }
 
 signed main()
